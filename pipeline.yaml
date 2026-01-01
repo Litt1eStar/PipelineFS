@@ -1,0 +1,15 @@
+project_name: PipelineFS
+version: 1.0
+folders:
+  assets:
+    - textures
+    - models
+    - animations
+  config:
+    - template.yaml
+    - paths.yaml
+  scripts:
+    - setup.py
+    - build.py
+files:
+  readme: README.md

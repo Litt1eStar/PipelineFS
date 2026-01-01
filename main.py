@@ -12,7 +12,7 @@ if __name__ == "__main__":
 
 	#Create Destination Folder if not existed
 	if not destinationPath.exists() :
-		destinationPath.mkdir(parents = True, exist_ok = True)
+		destinationPath.mkdir(parents = True)
 
 	assetPath = destinationPath / assetSrc
 	configPath = destinationPath / configSrc
