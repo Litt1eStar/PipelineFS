@@ -1,10 +1,15 @@
-project_name: PipelineFS
 version: 1.0
-folders:
+
+project:
+  name: PipelineFS
+
+
+structure:
   assets:
-    - textures
-    - models
-    - animations
+    models:
+      - model.ma
+    textures:
+      - armor.png
   config:
     - template.yaml
     - paths.yaml

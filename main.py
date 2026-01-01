@@ -12,18 +12,22 @@ def loadYaml(fileName):
 		config = yaml.safe_load(f)
 	return config
 
+def buildStructure(base_path, structures):
+	for name, content in structures.items():
+		path = base_path / name
+		createPath(path)
+		
+		if isinstance(content, dict):
+			buildStructure(path, content)
+
+		if isinstance(content, list):
+			for item in content:
+				(path / item).touch()
+
 if __name__ == "__main__":
 	pipelineConfig = loadYaml("pipeline.yaml")
-	folders = pipelineConfig['folders']
+	structures = pipelineConfig["structure"]
 
 	destinationPath = Path.home() / "OneDrive/Desktop/PipelineTest"
 
-	if not folders:
-		print("Error in pipeline.yaml : Folder Structure is not Exist")
-
-	for folder, files in folders.items():
-		path = destinationPath / folder
-		createPath(path)
-		for file in files:
-			filePath = path / file
-			filePath.touch()
+	buildStructure(destinationPath, structures)
