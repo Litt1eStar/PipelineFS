@@ -33,10 +33,29 @@ def buildStructure(base_path, structures):
 			for item in content:
 				(path / item).touch()
 
+def validationStructure(structures):
+	if not isinstance(structures, dict):
+		raise TypeError("Structure Must be Dictionary Type")
+	
+	for folderName, content in structures.items():
+		if not isinstance(folderName, str):
+			raise TypeError("Folder Name must be string")
+		
+		if isinstance(content, dict):
+			validationStructure(content)
+		elif isinstance(content, list):
+			for item in content:
+				if not isinstance(item, str):
+					raise TypeError("File Name must string")
+
+		else:
+			raise TypeError("content must be dict ot list")
+
 if __name__ == "__main__":
 	pipelineConfig = loadYaml("pipeline.yaml")
 	structures = pipelineConfig["structure"]
 
 	destinationPath = Path.home() / "OneDrive/Desktop/PipelineTest"
 
+	validationStructure(structures)
 	buildStructure(destinationPath, structures)
