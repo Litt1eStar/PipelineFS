@@ -14,18 +14,13 @@ def loadYaml(fileName):
 
 if __name__ == "__main__":
 	pipelineConfig = loadYaml("pipeline.yaml")
+	folders = pipelineConfig['folders'].keys()
 
 	destinationPath = Path.home() / "OneDrive/Desktop/PipelineTest"
-	assetSrc = "assets"
-	configSrc = "config"
 
-	#Create Destination Folder if not existed
-	if not destinationPath.exists() :
-		destinationPath.mkdir(parents = True)
+	if not folders:
+		print("Error in pipeline.yaml : Folder Structure is not Exist")
 
-	assetPath = destinationPath / assetSrc
-	configPath = destinationPath / configSrc
-	
-	createPath(assetPath)
-	createPath(configPath)
-
+	for src in folders:
+		path = destinationPath / src	
+		createPath(path)
