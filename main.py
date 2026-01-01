@@ -7,9 +7,18 @@ def createPath(path):
 		path.mkdir(parents = True, exist_ok = True)
 
 def loadYaml(fileName):
-	config = None
+	if not Path(fileName).exists():
+		raise FileNotFoundError(f"Config file not found : {fileName}")
+
 	with open(fileName, 'r') as f:
 		config = yaml.safe_load(f)
+
+	if config is None:
+		raise ValueError("Config File is Empty")
+
+	if not isinstance(config, dict):
+		raise TypeError("Root of YAML must be a dictionary")
+
 	return config
 
 def buildStructure(base_path, structures):
