@@ -40,8 +40,7 @@ def validationStructure(structures):
 	for folderName, content in structures.items():
 		if not isinstance(folderName, str):
 			raise TypeError("Folder Name must be string")
-		
-		if isinstance(content, dict):
+		elif isinstance(content, dict):
 			validationStructure(content)
 		elif isinstance(content, list):
 			for item in content:
@@ -51,11 +50,23 @@ def validationStructure(structures):
 		else:
 			raise TypeError("content must be dict ot list")
 
+
+def validationPipeline(config):
+	if "structure" not in config:
+		raise KeyError("pipeline.yaml missing required key : structure")
+	
+	if not isinstance(config["structure"], dict):
+		raise TypeError("structures in pipeline.yaml must be dictionary")
+
+def runPipeline(configPath, destinationPath):
+	pipelineConfig = loadYaml(configPath)
+	validationPipeline(pipelineConfig)
+	validationStructure(pipelineConfig["structure"])
+	buildStructure(destinationPath, pipelineConfig["structure"])
+
+
 if __name__ == "__main__":
-	pipelineConfig = loadYaml("pipeline.yaml")
-	structures = pipelineConfig["structure"]
-
-	destinationPath = Path.home() / "OneDrive/Desktop/PipelineTest"
-
-	validationStructure(structures)
-	buildStructure(destinationPath, structures)
+	try:
+		runPipeline("pipeline.yaml", Path.home() / "OneDrive/Desktop/PipelineTest")
+	except Exception as e:
+		print(str(e))
